@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Arogya-Sahaya Local</string>
+    <string name="title_home">Home</string>
+    <string name="title_medicines">Medicines</string>
+    <string name="title_vitals">Vitals</string>
+    <string name="title_calendar">Calendar</string>
+    <string name="title_profile">Profile</string>
+    <string name="emergency_sos">EMERGENCY SOS</string>
+    <string name="add_medicine">Add Medicine</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="blood_pressure">Blood Pressure</string>
+    <string name="heart_rate">Heart Rate</string>
+    <string name="blood_glucose">Blood Glucose</string>
+    <string name="asha_visits">ASHA Visits</string>
+    <string name="health_camps">Health Camps</string>
+</resources>

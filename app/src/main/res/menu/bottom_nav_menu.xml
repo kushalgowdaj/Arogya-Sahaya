@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:title="@string/title_home" />
+    <item
+        android:id="@+id/nav_medicines"
+        android:title="@string/title_medicines" />
+    <item
+        android:id="@+id/nav_vitals"
+        android:title="@string/title_vitals" />
+    <item
+        android:id="@+id/nav_calendar"
+        android:title="@string/title_calendar" />
+    <item
+        android:id="@+id/nav_profile"
+        android:title="@string/title_profile" />
+</menu>

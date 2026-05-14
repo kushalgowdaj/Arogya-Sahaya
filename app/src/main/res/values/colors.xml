@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <!-- High contrast colors for elderly -->
+    <color name="primaryColor">#004B87</color>
+    <color name="primaryLightColor">#4876b7</color>
+    <color name="primaryDarkColor">#00245a</color>
+    <color name="secondaryColor">#FF5722</color>
+    <color name="secondaryLightColor">#ff8a50</color>
+    <color name="secondaryDarkColor">#c41c00</color>
+    <color name="primaryTextColor">#FFFFFF</color>
+    <color name="secondaryTextColor">#000000</color>
+    <color name="sosRed">#D32F2F</color>
+    <color name="sosRedDark">#9A0007</color>
+    <color name="backgroundColor">#F5F5F5</color>
+    <color name="cardColor">#FFFFFF</color>
+    <color name="textDark">#212121</color>
+    <color name="textMedium">#757575</color>
+</resources>
