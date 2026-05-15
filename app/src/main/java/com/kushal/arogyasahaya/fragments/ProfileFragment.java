@@ -47,23 +47,29 @@ public class ProfileFragment extends Fragment {
                 etEmergency.setText(profile.emergencyContact);
             } else {
                 currentProfile = new ProfileEntity();
+                currentProfile.id = 1;
             }
         });
 
         view.findViewById(R.id.btn_save_profile).setOnClickListener(v -> {
-            currentProfile.name = etName.getText().toString();
+            String name = etName.getText().toString().trim();
+            if (name.isEmpty()) {
+                Toast.makeText(getContext(), "Name cannot be empty", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            currentProfile.name = name;
             try {
                 currentProfile.age = Integer.parseInt(etAge.getText().toString());
             } catch (NumberFormatException e) {
                 currentProfile.age = 0;
             }
-            currentProfile.gender = etGender.getText().toString();
-            currentProfile.bloodGroup = etBloodGroup.getText().toString();
-            currentProfile.chronicConditions = etConditions.getText().toString();
-            currentProfile.emergencyContact = etEmergency.getText().toString();
+            currentProfile.gender = etGender.getText().toString().trim();
+            currentProfile.bloodGroup = etBloodGroup.getText().toString().trim();
+            currentProfile.chronicConditions = etConditions.getText().toString().trim();
+            currentProfile.emergencyContact = etEmergency.getText().toString().trim();
 
             viewModel.insertProfile(currentProfile);
-            Toast.makeText(getContext(), "Profile Saved", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "Profile Saved Successfully", Toast.LENGTH_SHORT).show();
         });
 
         return view;

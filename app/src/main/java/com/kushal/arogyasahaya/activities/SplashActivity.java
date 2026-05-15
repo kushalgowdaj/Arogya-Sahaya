@@ -15,9 +15,13 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
+        findViewById(android.R.id.content).startAnimation(
+            android.view.animation.AnimationUtils.loadAnimation(this, R.anim.fade_in)
+        );
+
         new Handler().postDelayed(() -> {
             startActivity(new Intent(SplashActivity.this, MainActivity.class));
             finish();
-        }, 2000);
+        }, 2500);
     }
 }

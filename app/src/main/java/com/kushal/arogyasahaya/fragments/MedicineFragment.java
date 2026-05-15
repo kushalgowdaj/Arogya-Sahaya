@@ -5,6 +5,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import android.app.AlertDialog;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -39,16 +44,41 @@ public class MedicineFragment extends Fragment {
             adapter.setMedicines(medicines);
         });
         
-        view.findViewById(R.id.btn_add_medicine).setOnClickListener(v -> {
-            // Simulated adding medicine for dummy data
-            MedicineEntity med = new MedicineEntity();
-            med.medicineName = "Paracetamol";
-            med.dosage = "500mg";
-            med.morning = true;
-            med.night = true;
-            viewModel.insertMedicine(med);
-        });
+        view.findViewById(R.id.btn_add_medicine).setOnClickListener(v -> showAddMedicineDialog());
 
         return view;
+    }
+
+    private void showAddMedicineDialog() {
+        View dialogView = LayoutInflater.from(getContext()).inflate(R.layout.dialog_add_medicine, null);
+        EditText etName = dialogView.findViewById(R.id.et_med_name);
+        EditText etDosage = dialogView.findViewById(R.id.et_med_dosage);
+        CheckBox cbMorning = dialogView.findViewById(R.id.cb_morning);
+        CheckBox cbAfternoon = dialogView.findViewById(R.id.cb_afternoon);
+        CheckBox cbNight = dialogView.findViewById(R.id.cb_night);
+        EditText etNotes = dialogView.findViewById(R.id.et_med_notes);
+
+        new AlertDialog.Builder(getContext())
+                .setView(dialogView)
+                .setPositiveButton("Save", (dialog, which) -> {
+                    String name = etName.getText().toString().trim();
+                    if (name.isEmpty()) {
+                        Toast.makeText(getContext(), "Medicine name is required", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    MedicineEntity med = new MedicineEntity();
+                    med.medicineName = name;
+                    med.dosage = etDosage.getText().toString().trim();
+                    med.morning = cbMorning.isChecked();
+                    med.afternoon = cbAfternoon.isChecked();
+                    med.night = cbNight.isChecked();
+                    med.notes = etNotes.getText().toString().trim();
+                    
+                    viewModel.insertMedicine(med);
+                    Toast.makeText(getContext(), "Medicine Added", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }

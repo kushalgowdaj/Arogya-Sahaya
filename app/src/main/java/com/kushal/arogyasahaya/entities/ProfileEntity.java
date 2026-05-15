@@ -5,8 +5,8 @@ import androidx.room.PrimaryKey;
 
 @Entity(tableName = "profile_table")
 public class ProfileEntity {
-    @PrimaryKey(autoGenerate = true)
-    public int id;
+    @PrimaryKey
+    public int id = 1;
     
     public String name;
     public int age;

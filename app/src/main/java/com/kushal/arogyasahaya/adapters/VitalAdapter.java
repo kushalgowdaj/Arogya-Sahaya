@@ -35,9 +35,9 @@ public class VitalAdapter extends RecyclerView.Adapter<VitalAdapter.VitalViewHol
         VitalLogEntity current = vitals.get(position);
         
         holder.tvDate.setText(sdf.format(new Date(current.timestamp)));
-        holder.tvBp.setText("BP: " + current.systolicBp + "/" + current.diastolicBp);
-        holder.tvHr.setText("HR: " + current.heartRate + " bpm");
-        holder.tvGlucose.setText("Glucose: " + current.bloodGlucose + " mg/dL");
+        holder.tvBp.setText(current.systolicBp + "/" + current.diastolicBp);
+        holder.tvHr.setText(current.heartRate + " bpm");
+        holder.tvGlucose.setText(current.bloodGlucose + " mg/dL");
     }
 
     @Override

@@ -5,6 +5,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import android.app.AlertDialog;
+import android.widget.EditText;
+import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -54,18 +58,39 @@ public class VitalFragment extends Fragment {
 
         viewModel.getLast7DaysVitals().observe(getViewLifecycleOwner(), this::updateChart);
         
-        view.findViewById(R.id.btn_add_vital).setOnClickListener(v -> {
-            // Simulated adding vital log
-            VitalLogEntity vital = new VitalLogEntity();
-            vital.timestamp = System.currentTimeMillis();
-            vital.systolicBp = 120;
-            vital.diastolicBp = 80;
-            vital.heartRate = 72;
-            vital.bloodGlucose = 95;
-            viewModel.insertVitalLog(vital);
-        });
+        view.findViewById(R.id.btn_add_vital).setOnClickListener(v -> showAddVitalDialog());
 
         return view;
+    }
+
+    private void showAddVitalDialog() {
+        View dialogView = LayoutInflater.from(getContext()).inflate(R.layout.dialog_add_vital, null);
+        EditText etSysBp = dialogView.findViewById(R.id.et_sys_bp);
+        EditText etDiaBp = dialogView.findViewById(R.id.et_dia_bp);
+        EditText etHr = dialogView.findViewById(R.id.et_heart_rate);
+        EditText etGlucose = dialogView.findViewById(R.id.et_glucose);
+
+        new AlertDialog.Builder(getContext())
+                .setView(dialogView)
+                .setPositiveButton("Save", (dialog, which) -> {
+                    VitalLogEntity vital = new VitalLogEntity();
+                    vital.timestamp = System.currentTimeMillis();
+                    
+                    try { vital.systolicBp = Integer.parseInt(etSysBp.getText().toString()); } catch (Exception ignored){}
+                    try { vital.diastolicBp = Integer.parseInt(etDiaBp.getText().toString()); } catch (Exception ignored){}
+                    try { vital.heartRate = Integer.parseInt(etHr.getText().toString()); } catch (Exception ignored){}
+                    try { vital.bloodGlucose = Integer.parseInt(etGlucose.getText().toString()); } catch (Exception ignored){}
+                    
+                    if (vital.systolicBp == 0 && vital.heartRate == 0 && vital.bloodGlucose == 0) {
+                        Toast.makeText(getContext(), "Please enter at least one value", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    
+                    viewModel.insertVitalLog(vital);
+                    Toast.makeText(getContext(), "Vitals Saved", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private void setupChart() {

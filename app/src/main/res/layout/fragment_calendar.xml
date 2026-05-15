@@ -1,48 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
     android:background="@color/backgroundColor">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="ASHA Connect Calendar"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="@color/primaryDarkColor"
-        android:layout_marginBottom="16dp" />
+        android:orientation="horizontal"
+        android:padding="20dp"
+        android:gravity="center_vertical"
+        android:background="@color/primaryColor">
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_calendar"
+            app:tint="@color/white"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ASHA Calendar"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:layout_marginStart="16dp" />
+    </LinearLayout>
 
-    <CalendarView
-        android:id="@+id/calendar_asha"
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
-        android:elevation="4dp" />
+        android:layout_margin="16dp"
+        style="@style/Widget.ArogyaSahaya.CardView">
+        <CalendarView
+            android:id="@+id/calendar_asha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:theme="@style/Theme.ArogyaSahaya" />
+    </com.google.android.material.card.MaterialCardView>
 
-    <TextView
-        android:id="@+id/tv_event_details"
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Select a date to view events"
-        android:textSize="18sp"
-        android:textColor="@color/textDark" />
+        android:layout_marginHorizontal="16dp"
+        style="@style/Widget.ArogyaSahaya.CardView">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Events"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/textDark"/>
+            <TextView
+                android:id="@+id/tv_event_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Select a date to view events"
+                android:textSize="16sp"
+                android:textColor="@color/textMedium" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <Space
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_add_event"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Add Event"
-        android:textSize="20sp"
-        android:padding="16dp"
+        android:layout_height="60dp"
+        android:layout_margin="16dp"
+        android:text="+ Add Event"
+        android:textSize="18sp"
+        app:cornerRadius="30dp"
         android:backgroundTint="@color/primaryColor"
         android:textColor="@color/white" />
 

@@ -30,13 +30,18 @@ public class MedicineAdapter extends RecyclerView.Adapter<MedicineAdapter.Medici
     public void onBindViewHolder(@NonNull MedicineViewHolder holder, int position) {
         MedicineEntity current = medicines.get(position);
         holder.tvName.setText(current.medicineName);
-        holder.tvDosage.setText(current.dosage);
+        holder.tvDosage.setText("Dosage: " + current.dosage);
         
         StringBuilder timing = new StringBuilder();
-        if (current.morning) timing.append("Morning ");
-        if (current.afternoon) timing.append("Afternoon ");
-        if (current.night) timing.append("Night ");
-        holder.tvTiming.setText(timing.toString().trim());
+        if (current.morning) timing.append("Morning • ");
+        if (current.afternoon) timing.append("Afternoon • ");
+        if (current.night) timing.append("Night • ");
+        
+        String timeStr = timing.toString();
+        if (timeStr.endsWith(" • ")) {
+            timeStr = timeStr.substring(0, timeStr.length() - 3);
+        }
+        holder.tvTiming.setText(timeStr);
     }
 
     @Override

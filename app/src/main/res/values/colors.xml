@@ -1,20 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <!-- High contrast colors for elderly -->
-    <color name="primaryColor">#004B87</color>
-    <color name="primaryLightColor">#4876b7</color>
-    <color name="primaryDarkColor">#00245a</color>
-    <color name="secondaryColor">#FF5722</color>
-    <color name="secondaryLightColor">#ff8a50</color>
-    <color name="secondaryDarkColor">#c41c00</color>
-    <color name="primaryTextColor">#FFFFFF</color>
-    <color name="secondaryTextColor">#000000</color>
-    <color name="sosRed">#D32F2F</color>
-    <color name="sosRedDark">#9A0007</color>
-    <color name="backgroundColor">#F5F5F5</color>
+    <!-- Primary Brand Colors -->
+    <color name="primaryColor">#0B5ED7</color>
+    <color name="primaryLightColor">#608BFF</color>
+    <color name="primaryDarkColor">#0035A5</color>
+    
+    <!-- Accent & Functional Colors -->
+    <color name="medicalTeal">#14B8A6</color>
+    <color name="greenSuccess">#16A34A</color>
+    <color name="emergencyRed">#DC2626</color>
+    <color name="warningOrange">#F59E0B</color>
+
+    <!-- Backgrounds & Surfaces -->
+    <color name="backgroundColor">#F5F7FA</color>
     <color name="cardColor">#FFFFFF</color>
-    <color name="textDark">#212121</color>
-    <color name="textMedium">#757575</color>
+    
+    <!-- Text Colors -->
+    <color name="textDark">#1E293B</color>
+    <color name="textMedium">#64748B</color>
+    <color name="textLight">#94A3B8</color>
+    
+    <!-- Utilities -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="transparent">#00000000</color>
 </resources>
